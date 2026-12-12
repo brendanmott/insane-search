@@ -166,3 +166,24 @@ Prometheus alert when `kafka_consumer_lag > 10000` — lag indicates your consum
 | **Controller** | HTTP endpoint handler |
 | **Persistence** | Database/storage concerns |
 | **Projection** | Optimized read model for specific queries |
+
+
+## Caching
+
+insane-search uses a multi-level cache strategy.
+
+### L1 — Process-local
+- Caffeine: `maximumSize=1000`, `expireAfterWrite=60s`
+- For hot config lookups that rarely change
+
+### L2 — Distributed
+- Redis: shared across instances
+- TTL = 300s by default
+- Cache key format: `insane-search:{entity}:{id}`
+
+### Invalidation
+- Write-through: on update, L2 evicted + event published
+- Subscribers evict their local L1 on receive
+
+### Observability
+Cache hit/miss exposed as Micrometer metrics.
