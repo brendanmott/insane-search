@@ -152,3 +152,17 @@ processedEventLog.markProcessed(event.getId());
 
 ### Consumer Lag Alert
 Prometheus alert when `kafka_consumer_lag > 10000` — lag indicates your consumer is falling behind.
+
+
+## Glossary
+
+| Term | Definition |
+|------|------------|
+| **Aggregate** | Cluster of domain entities treated as one unit |
+| **Repository** | Data access abstraction — Spring Data interface |
+| **DTO** | Data Transfer Object — shape for API I/O |
+| **Entity** | Persistent domain object (JPA `@Entity`) |
+| **Service** | Business logic layer |
+| **Controller** | HTTP endpoint handler |
+| **Persistence** | Database/storage concerns |
+| **Projection** | Optimized read model for specific queries |
